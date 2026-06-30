@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-five-gold-43.vercel.app"),
   title: "이민건 (Mingeon Lee) · AI 개발자 포트폴리오",
   description:
     "외부 서버 없이 현장에서 동작하는 온디바이스 LLM·RAG 시스템을 만드는 동아대학교 AI학과 4학년 이민건의 포트폴리오. RAG 검색 파이프라인, 정보 검색(IR), 온디바이스 AI.",
@@ -25,9 +26,16 @@ export const metadata: Metadata = {
     title: "이민건 (Mingeon Lee) · AI 개발자 포트폴리오",
     description:
       "외부 서버 없이 현장에서 동작하는 온디바이스 LLM·RAG 시스템을 만드는 AI 개발자, 이민건의 포트폴리오.",
+    url: "https://portfolio-five-gold-43.vercel.app",
     type: "website",
     locale: "ko_KR",
     siteName: "Mingeon Lee Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "이민건 (Mingeon Lee) · AI 개발자 포트폴리오",
+    description:
+      "외부 서버 없이 현장에서 동작하는 온디바이스 LLM·RAG 시스템을 만드는 AI 개발자, 이민건의 포트폴리오.",
   },
   robots: { index: true, follow: true },
 };
