@@ -243,8 +243,7 @@ details[open] summary svg { transform: rotate(180deg); }
 .detail-body p + p { margin-top: .6rem; }
 .detail-body .note { margin-top: 1rem; }
 
-.more-work, .split, .contact-row { padding-block: 4rem; border-top: 1px solid var(--color-line); }
-.additional { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; margin-top: 2.2rem; }
+.split, .contact-row { padding-block: 4rem; border-top: 1px solid var(--color-line); }
 .additional h3 { font-size: 1.55rem; }
 .additional .contribution { margin-top: .95rem; }
 .additional .contribution div { grid-template-columns: 3rem 1fr; }
@@ -339,10 +338,8 @@ td { white-space: nowrap; padding-left: .4rem; color: var(--color-cyan); }
   .demo .text-link { font-size: .85rem; }
   .tiles { gap: 3px; }
   .tiles span { height: 1.25rem; }
-  .more-work, .split, .contact-row { padding-block: 2.75rem; }
-  .split, .additional { grid-template-columns: 1fr; gap: 1.55rem; }
-  .additional { margin-top: 1.7rem; }
-  .additional article + article { border-top: 1px solid var(--color-line); padding-top: 2rem; }
+  .split, .contact-row { padding-block: 2.75rem; }
+  .split { grid-template-columns: 1fr; gap: 1.55rem; }
   .entries div { grid-template-columns: 1fr; gap: .2rem; }
   .entries div + div { margin-top: .85rem; padding-top: .85rem; }
   .colophon { font-size: .82rem; flex-wrap: wrap; gap: 0 1rem; }

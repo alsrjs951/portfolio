@@ -44,8 +44,7 @@
   .sources { gap: 4mm; }
   .print-video { display: inline-flex; }
   .text-link { min-height: 0; color: var(--color-accent); text-decoration: underline; }
-  .more-work { border: 0; padding: 0 0 6mm; break-before: page; }
-  .additional { gap: 8mm; margin-top: 6mm; }
+  .more-work.split { border: 0; padding: 0 0 6mm; break-before: page; }
   .additional details::details-content { content-visibility: visible; }
   .additional .contribution, .additional .detail-body, .additional .detail-body p { margin-top: 2mm; }
   .additional .contribution div { grid-template-columns: 10mm 1fr; }

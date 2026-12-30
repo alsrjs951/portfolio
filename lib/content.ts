@@ -118,45 +118,26 @@ export const projects = [
   },
 ] as const;
 
-export const extraProjects = [
-  {
-    id: "groundtruth",
-    title: "GroundTruth Lab",
-    kind: "오픈소스 · Python",
-    role: "검색 결과의 순서와 문서 ID를 바꿔 재정렬 함수의 오류를 재현하는 도구를 만들고 MIT 라이선스로 배포했습니다.",
-    outcome:
-      "가상 도서관 예제에서 기본 테스트를 통과한 함수 3개 중 2개의 오류를 찾았습니다. 마지막 문서를 먼저 보여주는 함수는 216가지 순서 중 88가지에서 실패했습니다.",
-    detailTitle: "순서별 실패 비교",
-    detail:
-      "가상 질의 3개에 후보 문서가 각각 3개씩 있습니다. 각 질의의 후보 순서를 바꿔 가능한 216개 조합을 모두 검사했습니다. 이 수치는 공개 예제에만 해당합니다.",
-    rows: [
-      ["마지막 문서 우선", "88 / 216"],
-      ["특정 ID 우선", "24 / 216"],
-      ["제목의 질의어 일치 우선", "0 / 216"],
-    ],
-    links: [
-      { label: "공개 예제", url: sources.stress },
-      { label: "v0.12.0 배포본", url: sources.release },
-    ],
-  },
-  {
-    id: "supportmate",
-    title: "상담메이트 AI",
-    kind: "개인 프로젝트 · FastAPI",
-    role: "한국어 상담 문의 24만 건으로 17가지 의도를 분류하는 LinearSVC 모델을 학습하고, 유사 답변을 추천하는 API를 구현했습니다.",
-    outcome:
-      "별도 문의 6만 건에서 분류 정확도 88.1%, Macro-F1 0.757을 기록했습니다. 검색 실험에서는 답변을 보류해야 하는 질문 20건을 모두 걸러냈습니다.",
-    detailTitle: "문의 분류와 답변 보류 평가",
-    detail:
-      "예시 Q&A 40건과 질문 105건으로 TF-IDF 검색을 평가했습니다. 답변 가능한 85건 중 81건은 상위 3개 안에 정답이 있었습니다. 나머지 20건은 권한이나 최신 정보 확인 등이 필요한 질문입니다.",
-    rows: [
-      ["보류 규칙 없음", "95.3% · 0/20"],
-      ["점수 기준 0.2", "85.9% · 8/20"],
-      ["유형별 보류 규칙", "95.3% · 20/20"],
-    ],
-    links: [],
-  },
-] as const;
+export const personalProject = {
+  id: "groundtruth",
+  title: "GroundTruth Lab",
+  kind: "오픈소스 · Python",
+  role: "검색 결과의 순서와 문서 ID를 바꿔 재정렬 함수의 오류를 재현하는 도구를 만들고 MIT 라이선스로 배포했습니다.",
+  outcome:
+    "가상 도서관 예제에서 기본 테스트를 통과한 함수 3개 중 2개의 오류를 찾았습니다. 마지막 문서를 먼저 보여주는 함수는 216가지 순서 중 88가지에서 실패했습니다.",
+  detailTitle: "순서별 실패 비교",
+  detail:
+    "가상 질의 3개에 후보 문서가 각각 3개씩 있습니다. 각 질의의 후보 순서를 바꿔 가능한 216개 조합을 모두 검사했습니다. 이 수치는 공개 예제에만 해당합니다.",
+  rows: [
+    ["마지막 문서 우선", "88 / 216"],
+    ["특정 ID 우선", "24 / 216"],
+    ["제목의 질의어 일치 우선", "0 / 216"],
+  ],
+  links: [
+    { label: "공개 예제", url: sources.stress },
+    { label: "v0.12.0 배포본", url: sources.release },
+  ],
+} as const;
 
 export const skills = [
   ["검색·생성", "Python, PyTorch, LangChain, ChromaDB, BM25, Ollama"],

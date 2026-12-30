@@ -7,7 +7,7 @@
 - [AsterGraph](https://portfolio-five-gold-43.vercel.app/#astergraph)에서 상품과 행사, 매장의 관계를 따라가고 시연용 검수 화면을 볼 수 있습니다.
 - [CLUE](https://portfolio-five-gold-43.vercel.app/#clue)는 트라이톤 본선의 역할 분담과 검토자 간 판정 일치도, 공개 정책을 결정한 근거를 다룹니다.
 - [AI 민원 처리 시스템](https://portfolio-five-gold-43.vercel.app/#civil)은 한국어 토큰화 방식에 따른 검색 실험과 평가 코드를 담았습니다.
-- [개인 프로젝트](https://portfolio-five-gold-43.vercel.app/#groundtruth)에서 GroundTruth Lab의 재정렬 실험과 상담메이트 AI의 분류·검색 결과를 비교할 수 있습니다.
+- [개인 프로젝트](https://portfolio-five-gold-43.vercel.app/#groundtruth)에서 GroundTruth Lab의 검색 결과 재정렬 실험과 재현용 코드를 확인할 수 있습니다.
 
 ## 로컬 실행
 

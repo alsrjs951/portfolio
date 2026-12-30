@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
-import { projects, extraProjects, profile } from "@/lib/content";
+import { projects, personalProject, profile } from "@/lib/content";
 
 type Source = { readonly label: string; readonly url: string };
 
@@ -171,68 +171,53 @@ function Project({ project }: { project: (typeof projects)[number] }) {
 }
 
 function OtherWork() {
+  const p = personalProject;
   return (
-    <section className="more-work" aria-labelledby="more-title">
+    <section className="more-work split" id={p.id} aria-labelledby="more-title">
       <h2 id="more-title">개인 프로젝트</h2>
-      <div className="additional">
-        {extraProjects.map((p) => (
-          <article id={p.id} key={p.id} aria-labelledby={`${p.id}-title`}>
-            <h3 id={`${p.id}-title`}>{p.title}</h3>
-            <p className="project-meta">{p.kind}</p>
-            <dl className="contribution">
-              <div>
-                <dt>구현</dt>
-                <dd>{p.role}</dd>
-              </div>
-              <div>
-                <dt>결과</dt>
-                <dd>{p.outcome}</dd>
-              </div>
-            </dl>
-            <details className="read-more">
-              <summary>
-                {p.detailTitle}
-                <ChevronDown size={16} aria-hidden />
-              </summary>
-              <div className="detail-body">
-                <p>{p.detail}</p>
-                <table>
-                  <caption>
-                    {p.id === "groundtruth"
-                      ? "재정렬 함수별 실패 횟수"
-                      : "검색과 답변 보류 결과"}
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">
-                        {p.id === "groundtruth" ? "순위 기준" : "검색 정책"}
-                      </th>
-                      <th scope="col">
-                        {p.id === "groundtruth"
-                          ? "실패 / 전체"
-                          : "Recall@3 · 보류 성공"}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {p.rows.map(([label, value]) => (
-                      <tr key={label}>
-                        <th scope="row">{label}</th>
-                        <td>{value}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                {p.links.length > 0 && (
-                  <div className="sources">
-                    <Sources links={p.links} />
-                  </div>
-                )}
-              </div>
-            </details>
-          </article>
-        ))}
-      </div>
+      <article className="additional" aria-labelledby={`${p.id}-title`}>
+        <h3 id={`${p.id}-title`}>{p.title}</h3>
+        <p className="project-meta">{p.kind}</p>
+        <dl className="contribution">
+          <div>
+            <dt>구현</dt>
+            <dd>{p.role}</dd>
+          </div>
+          <div>
+            <dt>결과</dt>
+            <dd>{p.outcome}</dd>
+          </div>
+        </dl>
+        <details className="read-more">
+          <summary>
+            {p.detailTitle}
+            <ChevronDown size={16} aria-hidden />
+          </summary>
+          <div className="detail-body">
+            <p>{p.detail}</p>
+            <table>
+              <caption>재정렬 함수별 실패 횟수</caption>
+              <thead>
+                <tr>
+                  <th scope="col">순위 기준</th>
+                  <th scope="col">실패 / 전체</th>
+                </tr>
+              </thead>
+              <tbody>
+                {p.rows.map(([label, value]) => (
+                  <tr key={label}>
+                    <th scope="row">{label}</th>
+                    <td>{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="sources">
+              <Sources links={p.links} />
+            </div>
+          </div>
+        </details>
+      </article>
     </section>
   );
 }
