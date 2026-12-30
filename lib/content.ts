@@ -5,7 +5,7 @@ export const profile = {
   role: "AI Engineer",
   email: "mingun56@gmail.com",
   github: "https://github.com/alsrjs951",
-  website: "https://portfolio-five-gold-43.vercel.app",
+  website: "https://mingeonlee.vercel.app",
   summary:
     "지식그래프와 RAG로 업무에 필요한 근거를 찾고, AI가 내놓은 답을 검증합니다.",
 };
