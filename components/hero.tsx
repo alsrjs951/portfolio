@@ -27,8 +27,8 @@ export function Hero() {
             업무용 AI를 만듭니다.
           </p>
           <p className="intro-body">
-            기업 문서 속 관계를 연결하고, 한국어 검색 품질과 AI가 제시한 근거의
-            신뢰성을 평가합니다.
+            문서가 잘못 연결되거나 검색에서 빠진 원인을 추적하고, 같은 조건에서
+            수정 전후를 비교합니다.
           </p>
           <a className="award-link" href="#clue">
             <Trophy size={17} />

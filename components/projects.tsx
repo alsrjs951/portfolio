@@ -51,24 +51,36 @@ function GraphDemo() {
 function ReviewComparison() {
   return (
     <figure className="proof review">
-      <figcaption>두 검토자의 기사 판정 일치도</figcaption>
-      {[
-        { label: "기준 설정", match: 30 },
-        { label: "최종 검증", match: 29 },
-      ].map(({ label, match }) => (
-        <div key={label} className="review-group">
-          <div className="reading">
-            <span>{label}</span>
-            <b>{match} / 30건 일치</b>
-          </div>
-          <div className="tiles" aria-hidden="true">
-            {Array.from({ length: 30 }, (_, i) => (
-              <span key={i} className={i < match ? "same" : "different"} />
-            ))}
-          </div>
-        </div>
-      ))}
-      <p>두 사람이 각각 읽은 기사 60건 중 한 건에서만 의견이 달랐습니다.</p>
+      <figcaption>자동 공개 정책 검증 · 기사 30건</figcaption>
+      <table>
+        <caption className="sr-only">사람 검토와 두 정책의 오류 건수</caption>
+        <thead>
+          <tr>
+            <th scope="col">오류 유형</th>
+            <th scope="col">사람 단독</th>
+            <th scope="col">두 정책 각각</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ["정상 기사 오탐", 15, 0],
+            ["고위험 기사 미탐", 12, 3],
+            ["저위험 기사 미탐", 3, 1],
+          ].map(([label, total, misses]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td>0 / {total}</td>
+              <td>
+                {misses} / {total}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        두 정책 모두 예상 검토 시간이 <strong>82.82분</strong>으로, 한도인
+        75분을 넘겼습니다.
+      </p>
     </figure>
   );
 }
@@ -95,8 +107,8 @@ function Ranking() {
         </div>
       ))}
       <p>
-        관련 문서가 앞에 나올수록 1에 가까워집니다. 벡터 단독 검색과 형태소 기반
-        검색 간 차이는 통계적으로 유의하지 않았습니다.
+        관련 문서가 상위 10개 결과의 앞쪽에 나올수록 1에 가까워집니다. 어절을
+        형태소로 바꾸자 점수가 0.045 올랐습니다.
       </p>
     </figure>
   );
@@ -107,6 +119,44 @@ const exhibits = {
   clue: ReviewComparison,
   civil: Ranking,
 };
+
+function ProjectStory({
+  project,
+}: {
+  project: (typeof projects)[number] | typeof personalProject;
+}) {
+  return (
+    <>
+      <p className="project-meta">
+        <strong>{project.role}</strong>
+        <span>
+          {project.kind}
+          {"date" in project && ` · ${project.date}`}
+        </span>
+      </p>
+      <dl className="contribution">
+        <div>
+          <dt>문제 발견</dt>
+          <dd>{project.problem}</dd>
+        </div>
+        <div>
+          <dt>원인 분석</dt>
+          <dd>{project.cause}</dd>
+        </div>
+        <div>
+          <dt>해결 방법</dt>
+          <dd>{project.solution}</dd>
+        </div>
+        <div>
+          <dt>정량적 검증</dt>
+          <dd>
+            <strong>{project.highlight}</strong> {project.outcome}
+          </dd>
+        </div>
+      </dl>
+    </>
+  );
+}
 
 function Project({ project }: { project: (typeof projects)[number] }) {
   const Exhibit = exhibits[project.id];
@@ -120,23 +170,7 @@ function Project({ project }: { project: (typeof projects)[number] }) {
         <h3 id={`${project.id}-title`}>
           {project.title} <span>{project.subtitle}</span>
         </h3>
-        <p className="project-meta">
-          {project.kind} · {project.date}
-        </p>
-        <p className="purpose">{project.summary}</p>
-        <dl className="contribution">
-          <div>
-            <dt>담당</dt>
-            <dd>{project.role}</dd>
-          </div>
-          <div>
-            <dt>{project.resultLabel}</dt>
-            <dd>
-              <strong>{project.highlight}</strong>
-              {project.outcome}
-            </dd>
-          </div>
-        </dl>
+        <ProjectStory project={project} />
         <p className="stack">{project.stack.join("  ·  ")}</p>
       </div>
       <Exhibit />
@@ -177,46 +211,38 @@ function OtherWork() {
       <h2 id="more-title">개인 프로젝트</h2>
       <article className="additional" aria-labelledby={`${p.id}-title`}>
         <h3 id={`${p.id}-title`}>{p.title}</h3>
-        <p className="project-meta">{p.kind}</p>
-        <dl className="contribution">
-          <div>
-            <dt>구현</dt>
-            <dd>{p.role}</dd>
-          </div>
-          <div>
-            <dt>결과</dt>
-            <dd>{p.outcome}</dd>
-          </div>
-        </dl>
-        <details className="read-more">
-          <summary>
-            {p.detailTitle}
-            <ChevronDown size={16} aria-hidden />
-          </summary>
-          <div className="detail-body">
-            <p>{p.detail}</p>
-            <table>
-              <caption>재정렬 함수별 실패 횟수</caption>
-              <thead>
-                <tr>
-                  <th scope="col">순위 기준</th>
-                  <th scope="col">실패 / 전체</th>
-                </tr>
-              </thead>
-              <tbody>
-                {p.rows.map(([label, value]) => (
-                  <tr key={label}>
-                    <th scope="row">{label}</th>
-                    <td>{value}</td>
+        <ProjectStory project={p} />
+        <div className="proof-links">
+          <details className="read-more">
+            <summary>
+              {p.detailTitle}
+              <ChevronDown size={16} aria-hidden />
+            </summary>
+            <div className="detail-body">
+              <p>{p.detail}</p>
+              <table>
+                <caption>재정렬 함수별 실패 횟수</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">순위 기준</th>
+                    <th scope="col">실패 / 전체</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="sources">
-              <Sources links={p.links} />
+                </thead>
+                <tbody>
+                  {p.rows.map(([label, value]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      <td>{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+          </details>
+          <div className="sources">
+            <Sources links={p.links} />
           </div>
-        </details>
+        </div>
       </article>
     </section>
   );

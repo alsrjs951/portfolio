@@ -29,15 +29,14 @@
   .section-heading { padding: 6mm 0 4mm; }
   h2 { font-size: 18pt; }
   h3, .additional h3 { font-size: 14pt; }
-  .project { display: block; break-inside: avoid; padding: 5mm 0; }
+  .project { display: block; break-inside: avoid; padding: 4mm 0; }
   .project h3 span { font-size: 10.5pt; }
   .project-meta, .stack, .text-link { font-size: 9pt; line-height: 1.5; }
   .project-meta { margin-top: 1mm; }
-  .purpose { margin: 2.7mm 0; }
-  .contribution { gap: 1mm; }
-  .contribution div { grid-template-columns: 18mm 1fr; }
-  .contribution dd { font-size: 10.25pt; color: var(--color-fg); line-height: 1.5; }
-  .contribution dt { font-size: 10pt; }
+  .contribution { gap: .9mm; margin-top: 2.5mm; }
+  .contribution div { grid-template-columns: 22mm 1fr; }
+  .contribution dd { font-size: 10.25pt; color: var(--color-fg); line-height: 1.45; }
+  .contribution dt { font-size: 9.75pt; }
   .contribution strong { color: var(--color-fg); }
   .stack { margin-top: 2mm; }
   .project .proof-links, .additional .sources { margin-top: 2mm; gap: 4mm; }
@@ -47,8 +46,7 @@
   .more-work.split { border: 0; padding: 0 0 6mm; break-before: page; }
   .additional details::details-content { content-visibility: visible; }
   .additional .contribution, .additional .detail-body, .additional .detail-body p { margin-top: 2mm; }
-  .additional .contribution div { grid-template-columns: 10mm 1fr; }
-  .additional details { margin-top: 0; }
+  .additional .proof-links { display: block; margin-top: 0; }
   .additional .detail-body { margin-bottom: 0; }
   .additional table { margin: 3mm 0 1mm; }
   th, td, caption { font-size: 9pt; padding: 1.5mm 0; }
