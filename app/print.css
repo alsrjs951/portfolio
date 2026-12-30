@@ -1,0 +1,61 @@
+/* A recruiter can keep the project summary and the supporting profile on two A4 pages. */
+@page { size: A4; margin: 15mm 16mm; }
+
+@media print {
+  :root {
+    color-scheme: light;
+    --color-bg: #fff;
+    --color-fg: #101226;
+    --color-muted: #303442;
+    --color-subtle: #545865;
+    --color-accent: #523cc6;
+    --color-cyan: #006073;
+    --color-line: #d7d9e4;
+    --color-line-strong: #c9ccdb;
+  }
+  body { font-size: 10.25pt; line-height: 1.5; print-color-adjust: exact; }
+  .wrap { width: 100%; }
+  .masthead, .skip, .hero .network, .intro .actions, .section-heading nav, .project figure,
+  .read-more summary, .project details, .colophon, .award-link svg,
+  .contact-row, .sources svg, .statement { display: none; }
+  .hero { background: none; }
+  .hero-grid { display: block; padding-block: 0 5mm; }
+  .intro { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2mm; }
+  .print-contact { display: grid; text-align: right; font-size: 10pt; }
+  h1 { font-size: 27pt; gap: 4mm; }
+  h1 span { font-size: 15pt; }
+  .intro-body { margin: 2.5mm 0 0; grid-column: 1 / -1; font-size: 11pt; max-width: 100%; }
+  .award-link { color: var(--color-fg); margin: 0; font-size: 10pt; min-height: 0; }
+  .section-heading { padding: 6mm 0 4mm; }
+  h2 { font-size: 18pt; }
+  h3, .additional h3 { font-size: 14pt; }
+  .project { display: block; break-inside: avoid; padding: 5mm 0; }
+  .project h3 span { font-size: 10.5pt; }
+  .project-meta, .stack, .text-link { font-size: 9pt; line-height: 1.5; }
+  .project-meta { margin-top: 1mm; }
+  .purpose { margin: 2.7mm 0; }
+  .contribution { gap: 1mm; }
+  .contribution div { grid-template-columns: 18mm 1fr; }
+  .contribution dd { font-size: 10.25pt; color: var(--color-fg); line-height: 1.5; }
+  .contribution dt { font-size: 10pt; }
+  .contribution strong { color: var(--color-fg); }
+  .stack { margin-top: 2mm; }
+  .project .proof-links, .additional .sources { margin-top: 2mm; gap: 4mm; }
+  .sources { gap: 4mm; }
+  .print-video { display: inline-flex; }
+  .text-link { min-height: 0; color: var(--color-accent); text-decoration: underline; }
+  .more-work { border: 0; padding: 0 0 6mm; break-before: page; }
+  .additional { gap: 8mm; margin-top: 6mm; }
+  .additional details::details-content { content-visibility: visible; }
+  .additional .contribution, .additional .detail-body, .additional .detail-body p { margin-top: 2mm; }
+  .additional .contribution div { grid-template-columns: 10mm 1fr; }
+  .additional details { margin-top: 0; }
+  .additional .detail-body { margin-bottom: 0; }
+  .additional table { margin: 3mm 0 1mm; }
+  th, td, caption { font-size: 9pt; padding: 1.5mm 0; }
+  .split { grid-template-columns: 1fr 3.7fr; padding: 6mm 0; gap: 4mm; break-inside: avoid; }
+  .split h2 { font-size: 15pt; }
+  .split p + p, #education { margin-top: 3mm; }
+  .entries div { grid-template-columns: 28% 1fr; gap: 3mm; }
+  .entries div + div { margin-top: 1.8mm; padding-top: 1.8mm; }
+}

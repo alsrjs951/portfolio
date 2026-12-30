@@ -1,69 +1,38 @@
 import type { Metadata } from "next";
+import { profile } from "@/lib/content";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import "./print.css";
+
+const title = `${profile.name} (${profile.nameEn}) · AI 개발자 포트폴리오`;
+const description = `${profile.summary} AsterGraph, 트라이톤 6위 CLUE, AI 민원 처리 시스템의 담당 업무와 실험 결과를 소개합니다.`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-five-gold-43.vercel.app"),
-  title: "이민건 (Mingeon Lee) · AI 개발자 포트폴리오",
-  description:
-    "외부 서버 없이 현장에서 동작하는 온디바이스 LLM·RAG 시스템을 만드는 동아대학교 AI학과 4학년 이민건의 포트폴리오. RAG 검색 파이프라인, 정보 검색(IR), 온디바이스 AI.",
-  keywords: [
-    "이민건",
-    "Mingeon Lee",
-    "AI 개발자",
-    "RAG",
-    "온디바이스 AI",
-    "On-device AI",
-    "LLM",
-    "Retrieval",
-    "정보 검색",
-    "동아대학교",
-    "AI학과",
-    "포트폴리오",
-  ],
-  authors: [{ name: "이민건 (Mingeon Lee)" }],
-  creator: "이민건 (Mingeon Lee)",
+  metadataBase: new URL(profile.website),
+  alternates: { canonical: "/" },
+  title,
+  description,
+  authors: [{ name: profile.name }],
   openGraph: {
-    title: "이민건 (Mingeon Lee) · AI 개발자 포트폴리오",
-    description:
-      "외부 서버 없이 현장에서 동작하는 온디바이스 LLM·RAG 시스템을 만드는 AI 개발자, 이민건의 포트폴리오.",
-    url: "https://portfolio-five-gold-43.vercel.app",
+    title,
+    description,
     type: "website",
     locale: "ko_KR",
     siteName: "Mingeon Lee Portfolio",
+    url: "/",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "이민건 (Mingeon Lee) · AI 개발자 포트폴리오",
-    description:
-      "외부 서버 없이 현장에서 동작하는 온디바이스 LLM·RAG 시스템을 만드는 AI 개발자, 이민건의 포트폴리오.",
-  },
-  robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="ko">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendard-dynamic-subset.min.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
-        />
-      </head>
-      <body className="min-h-screen bg-bg font-sans text-fg antialiased">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

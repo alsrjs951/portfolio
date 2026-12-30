@@ -1,75 +1,40 @@
-# 이민건 (Mingeon Lee) · AI 개발자 포트폴리오
+# 이민건 · AI 개발자 포트폴리오
 
-외부 서버 없이 현장에서 동작하는 **온디바이스 LLM·RAG 시스템**을 만드는 동아대학교 AI학과 학생, 이민건의 포트폴리오 웹사이트입니다.
+[웹사이트](https://portfolio-five-gold-43.vercel.app) · [포트폴리오 PDF](https://portfolio-five-gold-43.vercel.app/projects/mingeon-lee-portfolio.pdf)
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white)
+지식그래프, 한국어 검색, AI 신뢰성 평가 프로젝트에서 맡은 일과 검증한 결과를 소개합니다.
 
-## ✨ 기술 스택
+- [AsterGraph](https://portfolio-five-gold-43.vercel.app/#astergraph)에서 상품과 행사, 매장의 관계를 따라가고 시연용 검수 화면을 볼 수 있습니다.
+- [CLUE](https://portfolio-five-gold-43.vercel.app/#clue)는 트라이톤 본선의 역할 분담과 검토자 간 판정 일치도, 공개 정책을 결정한 근거를 다룹니다.
+- [AI 민원 처리 시스템](https://portfolio-five-gold-43.vercel.app/#civil)은 한국어 토큰화 방식에 따른 검색 실험과 평가 코드를 담았습니다.
+- [개인 프로젝트](https://portfolio-five-gold-43.vercel.app/#groundtruth)에서 GroundTruth Lab의 재정렬 실험과 상담메이트 AI의 분류·검색 결과를 비교할 수 있습니다.
 
-- **프레임워크**: Next.js 16 (App Router) · React 19 · TypeScript
-- **스타일**: Tailwind CSS v4 (모던 다크 테마)
-- **애니메이션**: Framer Motion (스크롤 리빌)
-- **아이콘**: lucide-react + 커스텀 SVG
-- **폰트**: Pretendard (본문) · JetBrains Mono (코드/라벨)
-- **배포**: Vercel
+## 로컬 실행
 
-## 📑 구성 섹션
+Node.js 24와 npm을 사용합니다. 환경 변수나 별도의 데이터베이스는 필요하지 않습니다.
 
-`소개 · 기술 스택 · 프로젝트 · 마인크래프트(개발 원점) · 경력·활동 · 학력·자격증 · 연락처`
-
-## 🚀 로컬 실행
-
-```bash
-npm install      # 의존성 설치
-npm run dev      # 개발 서버 (http://localhost:3000)
-npm run build    # 프로덕션 빌드
-npm start        # 빌드된 결과물 실행
+```sh
+npm ci
+npm run dev
 ```
 
-## ✏️ 내용 수정 방법
+[개발 서버](http://localhost:3000)에서 확인하고 아래 명령으로 배포용 빌드를 검사합니다.
 
-모든 콘텐츠는 **[`lib/content.ts`](lib/content.ts) 한 파일**에 모여 있습니다. 이 파일만 수정하면 사이트 내용이 바뀝니다.
-
-- `profile` — 이름·소개·연락처
-- `projects` — 프로젝트 목록
-- `skillGroups` — 기술 스택
-- `experiences` / `education` / `credentials` — 경력·학력·자격증
-- `minecraft` — 마인크래프트 섹션 ⚠️ **아래 "할 일" 참고**
-
-### ⚠️ 나중에 채울 부분 (마인크래프트)
-
-`lib/content.ts`의 `minecraft.cards[].details` 배열이 비어 있으면 "추가 예정" 안내가 표시됩니다.
-아래처럼 내용을 채우면 자동으로 목록이 나타납니다.
-
-```ts
-// 플러그인 개발 카드 예시
-details: [
-  "만든 플러그인: ○○○ (기능 한 줄 설명)",
-  "사용 언어/API: Java + Spigot/Paper",
-  "GitHub: https://github.com/...",
-],
+```sh
+npm run lint
+npm run build
+npx tsc --noEmit
+npm start
 ```
 
-## ☁️ Vercel 배포
+## 내용과 자료 관리
 
-### 방법 A — GitHub 연동 (권장)
+- [lib/content.ts](lib/content.ts)에서 프로젝트 본문, 원본 자료 링크, 기술 역량과 학력을 수정합니다. 민원 시스템 자료는 저장소의 프로젝트 전환 전 커밋에 연결합니다.
+- [components/projects.tsx](components/projects.tsx)에서 시연 영상, 판정 비교, 검색 결과와 표를 구성합니다. 측정값을 갱신하면 본문과 비교 그림을 함께 확인합니다.
+- [components/network.tsx](components/network.tsx)와 [배경 그래프](public/projects/network.svg)가 첫 화면의 시연 데이터와 강조 경로를 구성합니다. 동영상은 재생 요청 시 불러옵니다.
+- 글꼴은 Pretendard와 JetBrains Mono를 앱에 포함합니다. [공유 이미지](app/opengraph-image.tsx)는 빌드 시 생성합니다.
+- [인쇄 스타일](app/print.css)은 A4 두 쪽에 맞춰져 있습니다. 본문 수정 후 Chrome에서 머리글과 바닥글을 끄고 배율 100%로 PDF를 저장해 [배포용 파일](public/projects/mingeon-lee-portfolio.pdf)을 갱신합니다.
 
-1. 이 코드를 GitHub 레포에 푸시합니다.
-2. [vercel.com/new](https://vercel.com/new) 접속 → GitHub 레포 **Import**.
-3. 별도 설정 없이 **Deploy** 클릭 (Next.js 자동 감지, 제로 설정).
-4. 푸시할 때마다 자동 재배포됩니다.
+## 배포
 
-### 방법 B — Vercel CLI
-
-```bash
-npm i -g vercel
-vercel            # 최초 1회 로그인 + 프로젝트 연결
-vercel --prod     # 프로덕션 배포
-```
-
----
-
-© 2026 이민건 (Mingeon Lee)
+이 저장소의 `main` 브랜치가 기존 Vercel 프로젝트와 연결되어 있습니다. 배포 후 공개 주소에서 모바일 메뉴, 경로 추적, 영상 재생, 근거 링크와 PDF 다운로드를 확인합니다.

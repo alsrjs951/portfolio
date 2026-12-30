@@ -1,122 +1,133 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { profile } from "@/lib/content";
 
 const links = [
-  { id: "about", label: "소개" },
-  { id: "skills", label: "스킬" },
+  { id: "home", label: "홈" },
   { id: "projects", label: "프로젝트" },
-  { id: "minecraft", label: "마인크래프트" },
-  { id: "experience", label: "경력" },
-  { id: "education", label: "학력" },
-  { id: "contact", label: "연락처" },
+  { id: "skills", label: "기술 역량" },
+  { id: "about", label: "소개·학력" },
 ];
 
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
+  const [current, setCurrent] = useState("home");
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const navigation = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const sections = links
-      .map((l) => document.getElementById(l.id))
+    const sections = [...links, { id: "contact" }]
+      .map(({ id }) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    function update() {
+      const atEnd =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 1;
+      const visible = sections.filter(
+        (section) =>
+          section.getBoundingClientRect().top <= window.innerHeight * 0.32,
+      );
+      // On taller screens the last section may never reach the scroll threshold.
+      const target =
+        atEnd &&
+        sections.find(
+          (section) =>
+            location.hash === `#${section.id}` &&
+            section.getBoundingClientRect().top >= 0,
+        );
+      setCurrent(target ? target.id : (visible.at(-1)?.id ?? "home"));
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("hashchange", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.removeEventListener("hashchange", update);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 761px)");
+    const close = () => setOpen(false);
+    function dismissOutside(event: Event) {
+      if (
+        event.target instanceof Node &&
+        !header.current?.contains(event.target)
+      )
+        close();
+    }
+    navigation.current?.querySelector("a")?.focus({ preventScroll: true });
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      desktop.removeEventListener("change", close);
+    };
+  }, [open]);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-line bg-bg/80 backdrop-blur-xl"
-          : "border-b border-transparent"
-      }`}
+      className="masthead"
+      ref={header}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a
-          href="#home"
-          className="flex items-center gap-2.5 font-mono text-sm font-semibold"
-        >
-          <span className="grid h-8 w-8 place-items-center rounded-lg grad-primary font-bold text-bg">
+      <nav className="wrap navbar" aria-label="주요 메뉴">
+        <a href="#home" className="brand" onClick={() => setOpen(false)}>
+          <span className="monogram" aria-hidden="true">
             ML
           </span>
-          <span className="hidden sm:inline">이민건</span>
+          {profile.nameEn}
         </a>
-
-        <ul className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                className={`rounded-full px-3.5 py-2 text-sm transition-colors ${
-                  active === link.id
-                    ? "bg-white/5 text-fg"
-                    : "text-fg-muted hover:text-fg"
-                }`}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <a
-          href="#contact"
-          className="hidden rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-white/5 md:inline-block"
+        <div
+          id="navigation"
+          ref={navigation}
+          className="nav-links"
+          data-open={open}
         >
-          연락하기
+          {links.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={() => setOpen(false)}
+              aria-current={current === id ? "location" : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+        <a
+          className="button nav-contact"
+          href="#contact"
+          onClick={() => setOpen(false)}
+          aria-current={current === "contact" ? "location" : undefined}
+        >
+          연락하기 <ArrowUpRight size={16} aria-hidden="true" />
         </a>
-
         <button
+          className="menu-toggle"
           type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="grid h-10 w-10 place-items-center rounded-lg text-fg-muted transition-colors hover:bg-white/5 hover:text-fg md:hidden"
+          ref={menuButton}
+          onClick={() => setOpen(!open)}
+          aria-controls="navigation"
+          aria-expanded={open}
           aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
         >
-          {open ? <X size={20} /> : <Menu size={20} />}
+          {open ? <X /> : <Menu />}
         </button>
       </nav>
-
-      {open ? (
-        <div className="border-t border-line bg-bg/95 backdrop-blur-xl md:hidden">
-          <ul className="mx-auto flex max-w-6xl flex-col px-6 py-3">
-            {links.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  onClick={() => setOpen(false)}
-                  className={`block rounded-lg px-3 py-3 text-base transition-colors ${
-                    active === link.id
-                      ? "text-fg"
-                      : "text-fg-muted hover:text-fg"
-                  }`}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
     </header>
   );
 }
