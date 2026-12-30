@@ -263,6 +263,10 @@ td { white-space: nowrap; padding-left: .4rem; color: var(--color-cyan); }
 .split p { max-width: 67ch; }
 .split p + p { margin-top: 1rem; }
 #education { margin-top: 2rem; }
+@media print, screen and (min-width: 761px) {
+  #education { display: grid; grid-template-columns: max-content minmax(0, 1fr); }
+  #education > div { grid-column: 1 / -1; grid-template-columns: subgrid; }
+}
 .contact-row p { margin-top: .85rem; }
 .colophon { border-top: 1px solid var(--color-line); padding-block: 1.2rem; color: var(--color-subtle); font-size: .92rem; }
 
